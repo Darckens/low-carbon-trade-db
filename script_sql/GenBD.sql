@@ -105,8 +105,8 @@ CREATE TEMPORARY TABLE tmp_bilateral_trade_data (
 
 -- Importation des CSV --
 
-\copy tmp_trade_data FROM 'C:/Users/Darck/Desktop/ECOLE/STID/S2/SAEs/SAE-S2.01/data/Trade_in_Low_Carbon_Technology_Products.csv' DELIMITER ',' CSV HEADER;
-\copy tmp_bilateral_trade_data FROM 'C:/Users/Darck/Desktop/ECOLE/STID/S2/SAEs/SAE-S2.01/data/Bilateral_Trade_in_Low_Carbon_Technology_Products.csv' DELIMITER ',' CSV HEADER;
+\copy tmp_trade_data FROM '../SAE-S2.01/data/Trade_in_Low_Carbon_Technology_Products.csv' DELIMITER ',' CSV HEADER;
+\copy tmp_bilateral_trade_data FROM '../SAE-S2.01/data/Bilateral_Trade_in_Low_Carbon_Technology_Products.csv' DELIMITER ',' CSV HEADER;
 
 -- Création des tables principales --
 CREATE TABLE Country(
