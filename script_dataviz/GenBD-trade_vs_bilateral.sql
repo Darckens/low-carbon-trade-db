@@ -6,7 +6,7 @@ CREATE TEMPORARY TABLE temp_table (
    pct_bilateral DOUBLE PRECISION
 );
 
-\copy temp_table FROM '../SAE-S2.01/data/trade_vs_bilateral.csv' DELIMITER ';' CSV HEADER;
+\copy temp_table FROM 'data/trade_vs_bilateral.csv' DELIMITER ';' CSV HEADER;
 
 CREATE TABLE trade_vs_bilateral (
    Year DATE,

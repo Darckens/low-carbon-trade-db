@@ -1,49 +1,42 @@
-# Conception et implémentation d’une base de données relationnelle
+# Low-Carbon Technology Trade: Relational Database (PostgreSQL)
 
-## Présentation du projet
+Design and implementation of a **PostgreSQL** database built from two IMF datasets on trade in low-carbon technology products (1994–2023), then queried to answer one question:
 
-Ce projet a été réalisé dans le cadre de la SAÉ 2.01 du BUT Science des Données. Il consiste à concevoir, créer, peupler et interroger une base de données relationnelle à partir de jeux de données réels. Le thème global porte sur l’analyse de données liées au commerce international. 
+> How were low-carbon technology export flows structured worldwide in 2021, and what strategic role did China play?
 
-La base de données est un outil central dans les processus décisionnels. L’objectif principal de ce projet est de maîtriser toutes les étapes nécessaires à la construction d'une base de données relationnelle à partir de données réelles.
+2021 was a record year for this trade, which made it a relevant case study.
 
-Dans la peau d’un gestionnaire de base de données, nous avons été amenés à structurer et exploiter les flux d’échanges commerciaux à des fins d’analyse stratégique. Pour donner du sens à notre démarche, nous avons choisi de concentrer nos analyses sur une problématique ciblée : **le rôle stratégique de la Chine dans les exportations de technologies à faible empreinte carbone en 2021**. Cette année a marqué un pic historique dans les échanges, ce qui en fait un terrain d’étude pertinent.
+> University project (BUT Science des Données, semester 2), by Ibrahim BENKHERFELLAH and Axel COULET.
+> The report and the SQL comments are written in French.
 
-## Outils et notions mobilisées
+## What's inside
 
-- **Langage** : SQL
-- **SGBD** : PostgreSQL
-- **Outils de visualisation** : Metabase
-- **Notions mobilisées** :
-  - Modélisation entités-associations
-  - Schéma relationnel (normalisation, clés primaires/étrangères)
-  - Création de tables et peuplement (via scripts SQL)
-  - Requêtes avancée : jointures, agrégats, filtres, UNNEST
-  - Visualisation de résultats sous forme de tableaux de bord
+- **Entity-relationship model**: `schema_ea/` (draw.io source and SVG export)
+- **Relational schema and normal forms** (1NF to BCNF): `script_sql/NF_Algo.sql`
+- **Database creation and loading**: `script_sql/GenBD.sql` (temporary staging tables, wide-to-long reshaping of the 30 yearly columns with `UNNEST`, normalized tables with primary and foreign keys)
+- **Data reshaping in pandas** (wide to long format): `script_sql/jupyter_manipulation.ipynb`
+- **Analysis queries** (joins, aggregates, filters) and a **Metabase dashboard**: `script_dataviz/`
+- **Full report**: `BENKHERFELLAH_COULET_sae201.pdf`
 
-Ces compétences s’inscrivent dans les objectifs pédagogiques du semestre 2 : concevoir une base relationnelle cohérente, exploitable et adaptée à une problématique réelle d’analyse de données.
+![Metabase dashboard](script_dataviz/dash-board.jpg)
 
-## Sujet du projet
+## Data
 
-Le projet s’appuie sur deux jeux de données du FMI portant sur le commerce de produits bas carbone. L’objectif est de structurer ces données dans une base relationnelle, puis de produire des analyses exploitables dans un contexte décisionnel.
+Two datasets from the [IMF Climate Change Indicators Dashboard](https://climatedata.imf.org/):
 
-Nous avons ciblé notre étude sur l’année 2021 et le cas de la Chine, pour les raisons évoquées ci-dessus. À partir de cette base, nous avons développé un ensemble de requêtes permettant de répondre à des questions précises, tout en construisant un tableau de bord pour explorer visuellement les résultats.
+- *Trade in Low Carbon Technology Products* (stored in `data/`)
+- *Bilateral Trade in Low Carbon Technology Products* (about 80 MB, **not stored** in this repository: download it from the IMF dashboard and save it as `data/Bilateral_Trade_in_Low_Carbon_Technology_Products.csv`)
 
-### Problématique posée (lors de l'intérogation de la base) :
-> Comment les flux d’exportation de technologies bas carbone se sont-ils structurés à l’échelle mondiale en 2021, et quel a été le rôle stratégique de la Chine dans cette dynamique commerciale ?
+## Run it
 
-Les livrables incluent :
-- Un modèle entités-associations
-- Un schéma relationnel détaillé
-- Des scripts SQL de création et de peuplement
-- Une série de requêtes et de visualisations orientées analyse stratégique
+From the repository root, with PostgreSQL installed:
 
-## Membres du projet
+```bash
+psql -d <your_database> -f script_sql/GenBD.sql
+```
 
-Projet réalisé dans le cadre de la SAE 2.01 – BUT Science des Données 2e semestre, par :
+The `\copy` commands read the CSV files from `data/`, relative to the folder where `psql` is started.
 
-- [Ibrahim BENKHERFELLAH](https://github.com/Darckens)  
-- [Axel COULET](https://github.com/axcou)
+## License
 
-## Licence
-
-Ce projet est proposé à des fins pédagogiques uniquement. Reproduction interdite sans autorisation.
+All rights reserved: you can read this work, but copying or reusing it requires permission. See [LICENSE](LICENSE).
