@@ -11,14 +11,14 @@ Design and implementation of a **PostgreSQL** database built from two IMF datase
 
 ## What's inside
 
-- **Entity-relationship model**: `schema_ea/` (draw.io source and SVG export)
-- **Relational schema and normal forms** (1NF to BCNF): `script_sql/NF_Algo.sql`
-- **Database creation and loading**: `script_sql/GenBD.sql` (temporary staging tables, wide-to-long reshaping of the 30 yearly columns with `UNNEST`, normalized tables with primary and foreign keys)
-- **Data reshaping in pandas** (wide to long format): `script_sql/jupyter_manipulation.ipynb`
-- **Analysis queries** (joins, aggregates, filters) and a **Metabase dashboard**: `script_dataviz/`
-- **Full report**: `BENKHERFELLAH_COULET_sae201.pdf`
+- **Entity-relationship model**: `er_diagram/` (draw.io source and SVG export)
+- **Relational schema and normal forms** (1NF to BCNF): `sql/normal_forms.sql`
+- **Database creation and loading**: `sql/create_database.sql` (temporary staging tables, wide-to-long reshaping of the 30 yearly columns with `UNNEST`, normalized tables with primary and foreign keys)
+- **Data reshaping in pandas** (wide to long format): `sql/reshape_data.ipynb`
+- **Analysis queries** (joins, aggregates, filters) and a **Metabase dashboard**: `analysis/`
+- **Full report**: `report.pdf`
 
-![Metabase dashboard](script_dataviz/dash-board.jpg)
+![Metabase dashboard](analysis/dashboard.jpg)
 
 ## Data
 
@@ -32,7 +32,7 @@ Two datasets from the [IMF Climate Change Indicators Dashboard](https://climated
 From the repository root, with PostgreSQL installed:
 
 ```bash
-psql -d <your_database> -f script_sql/GenBD.sql
+psql -d <your_database> -f sql/create_database.sql
 ```
 
 The `\copy` commands read the CSV files from `data/`, relative to the folder where `psql` is started.
